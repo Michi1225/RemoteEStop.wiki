@@ -10,7 +10,7 @@ In this implementation, a 32-bit value $x$ is divided into two 16-bit halves:
 
 $$L = (x >> 16)$$
 
-$$R = x \text{&} 0xFF$$
+$$R = x \& 0xFF$$
 
 
 Each encoding round applies a deterministic function to one half, combines it with a round key, and then swaps the halves. Because of this structure, decoding uses the same algorithm with the round keys applied in reverse order.
@@ -62,5 +62,5 @@ This ensures that small changes in the input or key propagate across multiple bi
 
 ## Security Properties
 
-To any receiver **without the correct round keys**, the transmitted values will appear statistically random and non-sequential. However, a receiver with the correct keys can decode the sequence to recover the original continuous count or structured data.
+To any receiver **without the correct round keys**, the transmitted values will appear statistically random and non-sequential. However, a malicious actor can record and replay the exact sequence, which would appear as a correnct transmission to the receiver.
 
